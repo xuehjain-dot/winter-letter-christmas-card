@@ -39,6 +39,9 @@ h1{font-size:clamp(30px,4.2vw,60px);font-weight:500;letter-spacing:.12em;line-he
 @keyframes twinkle{from{opacity:.65}to{opacity:1}}
 @keyframes starGlow{from{filter:drop-shadow(0 0 3px #ffd26d)}to{filter:drop-shadow(0 0 13px #ffd26d)}}
 .foot{margin:8px 0 0;text-align:center;letter-spacing:.18em;position:relative}
+.music-control{position:absolute;top:18px;right:24px;z-index:4;display:flex;align-items:center;gap:7px;border:1px solid #e5bc7777;border-radius:24px;background:#16283ddd;color:#f6d795;padding:8px 12px;font:500 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.music-control svg{width:15px;height:15px;fill:currentColor}
+.music-control:hover{border-color:var(--gold);background:#263a50}
 dialog{color:#60332a;background:linear-gradient(145deg,#fff6df,#f3dfb8);border:1px solid #bd8e4d;border-radius:12px;box-shadow:0 20px 90px #020811bb,0 0 0 5px #81302e;max-width:min(92vw,530px);width:100%;padding:clamp(25px,5vw,48px);text-align:center;overflow:visible}
 dialog::backdrop{background:#071321c9;backdrop-filter:blur(5px)}
 dialog[open]{animation:openCard .35s ease-out}
@@ -55,6 +58,7 @@ dialog[open]{animation:openCard .35s ease-out}
 .paper .sign{color:#80563b;margin:13px 0 0;font-size:16px}
 @media(max-width:650px){
 .page{padding:22px 14px 18px}.border{inset:8px}
+header{padding-top:27px}.music-control{top:13px;right:14px;padding:6px 9px;font-size:11px}
 .stage{width:100%;margin:auto;min-height:0}
 .tree-wrap{width:82%;max-width:420px}
 .figure{width:27%;bottom:7%}.deer{left:-1%}.santa{right:-4%;width:32%}
@@ -69,6 +73,11 @@ dialog[open]{animation:openCard .35s ease-out}
 <main class="page">
 <div class="border" aria-hidden="true"></div>
 <canvas id="snowfall" aria-hidden="true"></canvas>
+<audio id="christmasMusic" src="./jingle-bells.mp3" preload="none" loop></audio>
+<button id="musicControl" class="music-control" type="button" aria-label="播放圣诞音乐">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13a3.5 3.5 0 1 1-2-3.16V6L11 8v11a3.5 3.5 0 1 1-2-3.16Z"/></svg>
+<span id="musicLabel">播放音乐</span>
+</button>
 <header>
 <div class="kicker">CHRISTMAS NIGHT</div>
 <h1>致墨曦的圣诞树</h1>
@@ -279,7 +288,23 @@ gift(base,272,461,53,48,"#b92c37","#efbe63",4);
 gift(base,302,477,51,38,"#337555","#f2c878",-5);
 gift(base,239,486,39,30,"#c48a3c","#af2933",-4);
 const dialog=document.getElementById("greeting"),open=document.getElementById("openCard"),close=document.getElementById("closeCard");
-open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal()});
+const music=document.getElementById("christmasMusic"),musicControl=document.getElementById("musicControl"),musicLabel=document.getElementById("musicLabel");
+let userPaused=false;
+function updateMusic(){
+ const playing=!music.paused;
+ musicLabel.textContent=playing?"暂停音乐":"播放音乐";
+ musicControl.setAttribute("aria-label",playing?"暂停圣诞音乐":"播放圣诞音乐");
+}
+function playMusic(){const attempt=music.play();if(attempt&&attempt.catch)attempt.catch(updateMusic)}
+music.volume=.55;
+music.addEventListener("play",updateMusic);
+music.addEventListener("pause",updateMusic);
+music.addEventListener("error",()=>{musicLabel.textContent="音乐暂不可用";musicControl.setAttribute("aria-label","重试播放圣诞音乐")});
+musicControl.addEventListener("click",()=>{
+ if(music.paused){userPaused=false;playMusic()}else{userPaused=true;music.pause()}
+});
+open.addEventListener("click",()=>{if(music.paused&&!userPaused)playMusic();if(!dialog.open)dialog.showModal()});
+playMusic();
 close.addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener("close",()=>open.focus());
