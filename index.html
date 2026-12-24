@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091326">
+<meta name="description" content="一封来自冬夜的圣诞祝福。">
+<title>致墨曦 · 圣诞祝福</title>
+<style>
+:root{color-scheme:dark;--gold:#e9c78c;--ink:#f4eee5;--muted:#a6b7cb;--night:#091326}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;color:var(--ink);font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;background:radial-gradient(ellipse at 76% 38%,#253653 0%,transparent 42%),radial-gradient(ellipse at 18% 88%,#172a42 0%,transparent 48%),linear-gradient(150deg,#080f20 0%,#101d34 54%,#091326 100%)}
+.card{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:clamp(24px,4.4vw,68px) clamp(26px,7vw,110px)}
+.frame{position:absolute;inset:16px;border:1px solid #dcb97a35;pointer-events:none;z-index:5}
+.frame:before,.frame:after{content:"";position:absolute;width:18px;height:18px;border-color:#e4c68f;border-style:solid;opacity:.75}
+.frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.frame:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.top{color:var(--gold);font:500 11px/1.5 system-ui,sans-serif;letter-spacing:.24em}
+.seal{display:flex;align-items:center;gap:10px}
+.seal svg{width:23px;height:23px}
+.date{color:#aebbd0;letter-spacing:.17em;font-size:10px}
+main{width:100%;max-width:1350px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12px,3vw,60px);position:relative}
+.message{position:relative;z-index:2;padding:48px 0 54px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;margin:0 0 20px}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+h1{font-weight:500;font-size:clamp(48px,6.3vw,104px);line-height:1.2;letter-spacing:.12em;color:var(--gold);margin:0 0 28px;text-shadow:0 0 32px #e8bb6930}
+.divider{height:1px;width:100%;max-width:380px;background:linear-gradient(90deg,#e9c78c99,#e9c78c00);margin-bottom:26px}
+.verse{font-size:clamp(16px,1.55vw,25px);font-weight:400;line-height:1.95;letter-spacing:.065em}
+.verse p{margin:0 0 16px}
+.closing{color:var(--gold);font-size:clamp(20px,2.1vw,32px);letter-spacing:.1em;margin-top:23px!important}
+.signature{color:#d8c6ab;font-size:clamp(15px,1.3vw,21px);letter-spacing:.15em;margin-top:20px}
+.scene{width:100%;max-width:650px;justify-self:center;position:relative;align-self:center;filter:drop-shadow(0 12px 32px #030a1680)}
+.scene svg{width:100%;height:auto;display:block;overflow:visible}
+.bottom{color:#aab8ca;font:400 10px/1.5 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.bottom .line{flex:1;max-width:70px;height:1px;background:#dcb97a55}
+.reveal{animation:appear 1.05s both ease-out}
+.eyebrow{animation-delay:.15s}h1{animation-delay:.4s}.divider{animation-delay:.65s}
+.v1{animation-delay:.8s}.v2{animation-delay:1.15s}.closing{animation-delay:1.5s}.signature{animation-delay:1.85s}
+.scene{animation:sceneIn 1.7s .2s both ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sceneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.lamp{animation:glimmer 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes glimmer{0%,15%{opacity:.62}75%,100%{opacity:1}}
+.crown{animation:shine 4s ease-in-out infinite alternate}
+@keyframes shine{from{opacity:.8}to{opacity:1}}
+@media(min-width:900px) and (min-height:650px){main{padding:20px 0}.scene{margin-top:20px}}
+@media(max-width:760px){
+.card{padding:29px 30px 30px;min-height:100svh}
+.frame{inset:10px}
+.top{font-size:9px;letter-spacing:.16em}.date{font-size:9px}
+main{display:flex;flex-direction:column;gap:0;align-items:center}
+.message{width:100%;max-width:390px;padding:36px 0 0;text-align:center}
+.eyebrow{justify-content:center;margin-bottom:13px;font-size:10px}
+.eyebrow:before{width:19px}
+h1{font-size:clamp(42px,11vw,70px);margin-bottom:17px;letter-spacing:.1em}
+.divider{margin:0 auto 17px;width:70%}
+.verse{font-size:clamp(15px,4.1vw,21px);line-height:1.8;letter-spacing:.035em}
+.verse p{margin-bottom:11px}
+.closing{font-size:clamp(18px,5vw,25px);margin-top:15px!important}
+.signature{font-size:15px;margin-top:9px}
+.scene{width:min(72vw,310px);margin:-2px auto 0}
+.bottom{font-size:8px;letter-spacing:.12em;margin-top:8px}
+.bottom .line{max-width:24px}
+}
+@media(max-width:360px){.card{padding-left:23px;padding-right:23px}.date{letter-spacing:.04em}.scene{width:65vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="frame" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top">
+<div class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="1"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span>WINTER LETTER</span></div>
+<span class="date">DEC 24 · 25</span>
+</header>
+<main>
+<article class="message" aria-label="给墨曦的圣诞祝福">
+<p class="eyebrow reveal">CHRISTMAS GREETINGS</p>
+<h1 class="reveal">致 墨曦</h1>
+<div class="divider reveal"></div>
+<div class="verse">
+<p class="reveal v1">在这个温暖的冬夜，<br>愿你所有的努力都有回响，<br>所有的期待都渐渐实现。</p>
+<p class="reveal v2">愿你始终自在明朗，<br>岁岁平安，时时欢喜。</p>
+<p class="closing reveal">平安夜安宁，圣诞快乐。</p>
+<div class="signature reveal">—— 哥哥</div>
+</div>
+</article>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="halo"><stop stop-color="#f5cd83" stop-opacity=".33"/><stop offset="1" stop-color="#f5cd83" stop-opacity="0"/></radialGradient>
+<linearGradient id="fir" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#426660"/><stop offset=".48" stop-color="#254746"/><stop offset="1" stop-color="#142e35"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#afc4d4"/><stop offset=".28" stop-color="#627e96"/><stop offset="1" stop-color="#243750"/></linearGradient>
+<radialGradient id="bulb"><stop stop-color="#fff9d5"/><stop offset=".22" stop-color="#ffdc8e"/><stop offset=".45" stop-color="#e8a64d" stop-opacity=".65"/><stop offset="1" stop-color="#e8a64d" stop-opacity="0"/></radialGradient>
+<g id="farfir"><path d="M0 0 -9 19 -5 18 -15 34 -9 33 -21 49 21 49 9 33 15 34 5 18 9 19Z" fill="#233b50"/></g>
+</defs>
+<circle cx="282" cy="256" r="250" fill="url(#halo)" opacity=".42"/>
+<path d="M15 410 92 331 147 365 223 294 308 369 386 306 466 368 531 326 560 351 560 479 0 479Z" fill="#263a52"/>
+<path d="M15 410 92 331 147 365 223 294 308 369 386 306 466 368 531 326 560 351 531 342 490 378 465 381 387 321 349 358 310 380 224 311 177 365 146 377 94 345 49 393Z" fill="#58728b" opacity=".64"/>
+<path d="M0 419 Q95 387 171 413 T343 406 T560 405 V512 H0Z" fill="#354d65"/>
+<g id="forest"></g>
+<path d="M0 457 Q100 423 195 446 T373 443 T560 450 V532 Q398 550 274 536 T0 526Z" fill="url(#snow)"/>
+<ellipse cx="287" cy="472" rx="143" ry="19" fill="#1b3444" opacity=".5"/>
+<ellipse cx="285" cy="466" rx="108" ry="15" fill="url(#halo)"/>
+<path d="M272 405 295 405 300 467 Q284 474 268 466Z" fill="#594435"/>
+<g id="tree"></g>
+<g id="ornaments"></g>
+<g class="crown">
+<circle cx="283" cy="76" r="42" fill="url(#halo)"/>
+<path d="M283 55 288 70 303 76 288 81 283 97 278 81 263 76 278 70Z" fill="#f4d295"/>
+<path d="M283 62 285 74 296 76 285 78 283 90 281 78 270 76 281 74Z" fill="#fff4d1"/>
+</g>
+<path d="M5 487 Q80 474 151 488 M385 504 Q461 485 547 493" fill="none" stroke="#d3dfeb" stroke-opacity=".38" stroke-width="1.5"/>
+</svg>
+</div>
+</main>
+<footer class="bottom"><span class="line"></span><span>Merry Christmas</span><span class="line"></span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+var ns="http://www.w3.org/2000/svg", seed=7919;
+function rand(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+function el(tag,attrs,parent){var n=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){n.setAttribute(k,attrs[k])});parent.appendChild(n);return n}
+var forest=document.getElementById("forest");
+for(var i=0;i<48;i++){var x=rand()*560,y=392+rand()*37,s=.35+rand()*.48;el("use",{href:"#farfir",transform:"translate("+x+" "+y+") scale("+s+")",opacity:.6+rand()*.4},forest)}
+var tree=document.getElementById("tree"), ornaments=document.getElementById("ornaments");
+var tiers=[{y:90,b:158,w:29},{y:119,b:197,w:48},{y:153,b:239,w:67},{y:190,b:281,w:83},{y:229,b:326,w:102},{y:270,b:372,w:119},{y:314,b:419,w:137},{y:355,b:456,w:151}];
+// Paint the lower branches first so the crown overlaps them.
+tiers.slice().reverse().forEach(function(t){
+ var d="M283 "+t.y+" ";
+ for(var j=1;j<=12;j++){var f=j/12,xx=283-t.w*f,yy=t.y+(t.b-t.y)*f;d+="L"+xx.toFixed(1)+" "+(yy-4*rand()).toFixed(1)+" ";if(j<12)d+="l"+(-t.w/30).toFixed(1)+" 5 "}
+ for(var j=0;j<=14;j++){var f=j/14,xx=283-t.w+2*t.w*f,yy=t.b+Math.sin(f*Math.PI*7)*4-6*Math.sin(f*Math.PI);d+="L"+xx.toFixed(1)+" "+yy.toFixed(1)+" "}
+ for(var j=12;j>=1;j--){var f=j/12;d+="L"+(283+t.w*f).toFixed(1)+" "+(t.y+(t.b-t.y)*f-4*rand()).toFixed(1)+" "}
+ d+="Z";el("path",{d:d,fill:"url(#fir)",stroke:"#345654","stroke-width":".8"},tree);
+ for(var j=0;j<16;j++){var side=j%2?-1:1,f=.18+rand()*.76,xx=283+side*t.w*f,yy=t.y+(t.b-t.y)*f+rand()*9;
+ el("path",{d:"M"+xx.toFixed(1)+" "+yy.toFixed(1)+" q"+(-side*(8+rand()*10)).toFixed(1)+" -2 "+(-side*(15+rand()*12)).toFixed(1)+" -10",fill:"none",stroke:rand()>.5?"#71918b":"#17373b","stroke-width":1+rand()*1.1,"stroke-linecap":"round",opacity:.55},tree)}
+ for(var j=0;j<4;j++){var f=.26+rand()*.69,side=rand()>.5?1:-1,xx=283+side*t.w*f,yy=t.y+(t.b-t.y)*f;
+ el("path",{d:"M"+xx.toFixed(1)+" "+yy.toFixed(1)+" q"+(side*7)+" 4 "+(side*14)+" 5",stroke:"#a8bfbe","stroke-width":2.4,"stroke-linecap":"round",opacity:.55,fill:"none"},tree)}
+});
+var garlands=[
+ "M256 150 Q279 164 310 153","M241 184 Q279 207 326 191",
+ "M226 220 Q275 251 344 229","M209 258 Q274 297 360 270",
+ "M192 301 Q272 345 375 313","M176 344 Q267 397 392 356",
+ "M159 392 Q267 448 408 400"];
+garlands.forEach(function(d){el("path",{d:d,fill:"none",stroke:"#cda86b","stroke-width":1.6,opacity:.8},ornaments)});
+garlands.forEach(function(_,row){
+ var y=155+row*40,w=24+row*20,count=3+row*2;
+ for(var j=0;j<count;j++){
+  var x=283-w+2*w*(j+.3+rand()*.4)/count, yy=y+Math.sin(j/count*Math.PI)*10+(rand()-.5)*12;
+  var g=el("g",{class:"lamp",style:"animation-delay:"+(-rand()*4).toFixed(2)+"s;animation-duration:"+(2.6+rand()*2).toFixed(2)+"s"},ornaments);
+  el("circle",{cx:x,cy:yy,r:7+rand()*3,fill:"url(#bulb)"},g);
+  el("circle",{cx:x,cy:yy,r:1.8+rand()*1.2,fill:rand()>.2?"#ffe3a0":"#fff4db"},g);
+ }
+});
+var canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+if(!ctx)return;
+var motion=window.matchMedia("(prefers-reduced-motion: reduce)"),stars=[],flakes=[],w=0,h=0,raf=0,last=0;
+function resize(){
+ var r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(190,Math.floor(w*h/6500)+30)},function(){return{x:rand()*w,y:rand()*h*.83,r:.4+rand()*1.15,p:rand()*6.28}});
+ flakes=Array.from({length:Math.min(85,Math.floor(w*h/15000)+20)},function(){return{x:rand()*w,y:rand()*h,r:.6+rand()*1.55,v:8+rand()*17,p:rand()*6.28}});
+ draw(0);
+}
+function draw(t){
+ ctx.clearRect(0,0,w,h);
+ stars.forEach(function(s){ctx.globalAlpha=.38+.25*Math.sin(t*.00065+s.p);ctx.fillStyle="#f3d6a1";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});
+ flakes.forEach(function(s){ctx.globalAlpha=.42;ctx.fillStyle="#e3edfa";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});
+ ctx.globalAlpha=1;
+}
+function frame(t){
+ var dt=last?Math.min((t-last)/1000,.05):0;last=t;
+ flakes.forEach(function(s){s.y+=s.v*dt;s.x+=Math.sin(t*.0007+s.p)*7*dt;if(s.y>h+5){s.y=-5;s.x=rand()*w}if(s.x>w+5)s.x=-5;if(s.x< -5)s.x=w+5});
+ draw(t);raf=requestAnimationFrame(frame);
+}
+function sync(){cancelAnimationFrame(raf);last=0;if(!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);else draw(0)}
+window.addEventListener("resize",resize);document.addEventListener("visibilitychange",sync);
+if(motion.addEventListener)motion.addEventListener("change",sync);else if(motion.addListener)motion.addListener(sync);
+resize();sync();
+})();
+</script>
+</body>
+</html>
