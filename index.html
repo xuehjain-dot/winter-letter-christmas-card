@@ -73,7 +73,7 @@ header{padding-top:27px}.music-control{top:13px;right:14px;padding:6px 9px;font-
 <main class="page">
 <div class="border" aria-hidden="true"></div>
 <canvas id="snowfall" aria-hidden="true"></canvas>
-<audio id="christmasMusic" src="./jingle-bells.mp3" preload="none" loop></audio>
+<audio id="christmasMusic" src="./jingle-bells.mp3" preload="auto" autoplay loop></audio>
 <button id="musicControl" class="music-control" type="button" aria-label="播放圣诞音乐">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13a3.5 3.5 0 1 1-2-3.16V6L11 8v11a3.5 3.5 0 1 1-2-3.16Z"/></svg>
 <span id="musicLabel">播放音乐</span>
@@ -289,15 +289,19 @@ gift(base,302,477,51,38,"#337555","#f2c878",-5);
 gift(base,239,486,39,30,"#c48a3c","#af2933",-4);
 const dialog=document.getElementById("greeting"),open=document.getElementById("openCard"),close=document.getElementById("closeCard");
 const music=document.getElementById("christmasMusic"),musicControl=document.getElementById("musicControl"),musicLabel=document.getElementById("musicLabel");
-let userPaused=false;
+let userPaused=false,hasPlayed=false;
 function updateMusic(){
  const playing=!music.paused;
- musicLabel.textContent=playing?"暂停音乐":"播放音乐";
- musicControl.setAttribute("aria-label",playing?"暂停圣诞音乐":"播放圣诞音乐");
+ musicLabel.textContent=playing?"暂停音乐":hasPlayed?"继续播放":"播放音乐";
+ musicControl.setAttribute("aria-label",playing?"暂停圣诞音乐":hasPlayed?"继续播放圣诞音乐":"播放圣诞音乐");
 }
-function playMusic(){const attempt=music.play();if(attempt&&attempt.catch)attempt.catch(updateMusic)}
+function playMusic(){
+ const attempt=music.play();
+ if(attempt&&attempt.catch)attempt.catch(()=>{if(!music.error)updateMusic()});
+}
 music.volume=.55;
 music.addEventListener("play",updateMusic);
+music.addEventListener("playing",()=>{hasPlayed=true;updateMusic()});
 music.addEventListener("pause",updateMusic);
 music.addEventListener("error",()=>{musicLabel.textContent="音乐暂不可用";musicControl.setAttribute("aria-label","重试播放圣诞音乐")});
 musicControl.addEventListener("click",()=>{
